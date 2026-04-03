@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMAT Study HQ</title>
+    <meta
+      name="description"
+      content="A chapter-based IMAT study planner with progress tracking, calendar planning, revision reminders, mock test trends, and an IMAT colleges compare tab."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-one"></div>
+    <div class="page-glow page-glow-two"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">IMAT dashboard</p>
+          <h1>Study HQ</h1>
+          <p class="brand-copy">
+            Keep chapters, planning, revision, scores, and school research in one calm workspace.
+          </p>
+        </div>
+
+        <nav class="nav-stack" aria-label="Primary">
+          <button class="nav-tab is-active" data-tab-target="dashboard">
+            <span>Dashboard</span>
+            <small data-nav-badge="dashboard"></small>
+          </button>
+          <button class="nav-tab" data-tab-target="checklist">
+            <span>Checklist</span>
+            <small data-nav-badge="checklist"></small>
+          </button>
+          <button class="nav-tab" data-tab-target="calendar">
+            <span>Calendar</span>
+            <small data-nav-badge="calendar"></small>
+          </button>
+          <button class="nav-tab" data-tab-target="revision">
+            <span>Revision</span>
+            <small data-nav-badge="revision"></small>
+          </button>
+          <button class="nav-tab" data-tab-target="tests">
+            <span>Mock Tests</span>
+            <small data-nav-badge="tests"></small>
+          </button>
+          <button class="nav-tab" data-tab-target="colleges">
+            <span>Colleges</span>
+            <small data-nav-badge="colleges"></small>
+          </button>
+        </nav>
+
+        <section class="sidebar-card" id="sidebarSnapshot" aria-live="polite"></section>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">IMAT preparation workspace</p>
+            <h2>Stay consistent without losing the bigger picture.</h2>
+          </div>
+          <div class="topbar-actions">
+            <span class="date-pill" id="todayLabel"></span>
+            <button class="button button-primary" data-action="open-chapter-modal">Add chapter</button>
+          </div>
+        </header>
+
+        <main class="panel-stack">
+          <section class="tab-panel is-active" id="dashboardPanel" data-panel="dashboard"></section>
+          <section class="tab-panel" id="checklistPanel" data-panel="checklist"></section>
+          <section class="tab-panel" id="calendarPanel" data-panel="calendar"></section>
+          <section class="tab-panel" id="revisionPanel" data-panel="revision"></section>
+          <section class="tab-panel" id="testsPanel" data-panel="tests"></section>
+          <section class="tab-panel" id="collegesPanel" data-panel="colleges"></section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="chapter-dialog" id="chapterDialog">
+      <form class="dialog-form" id="chapterForm" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow" id="chapterDialogEyebrow">New chapter</p>
+            <h3 id="chapterDialogTitle">Add a chapter</h3>
+          </div>
+          <button class="icon-button" type="button" data-action="close-chapter-modal" aria-label="Close">
+            x
+          </button>
+        </div>
+
+        <input type="hidden" id="chapterId" name="chapterId" />
+
+        <label class="field">
+          <span>Subject</span>
+          <select id="chapterSubject" name="subject" required></select>
+        </label>
+
+        <label class="field">
+          <span>Chapter name</span>
+          <input
+            id="chapterTitle"
+            name="title"
+            type="text"
+            maxlength="120"
+            placeholder="Example: Genetics and inheritance"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Study block (hours)</span>
+          <input id="chapterHours" name="hours" type="number" min="1" max="12" value="2" required />
+        </label>
+
+        <label class="field">
+          <span>Notes</span>
+          <textarea
+            id="chapterNotes"
+            name="notes"
+            rows="4"
+            maxlength="280"
+            placeholder="Add formulas, weak points, or what you want to revise first."
+          ></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <button class="button button-ghost" type="button" data-action="close-chapter-modal">Cancel</button>
+          <button class="button button-primary" type="submit" id="chapterSubmitButton">Save chapter</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./colleges-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
